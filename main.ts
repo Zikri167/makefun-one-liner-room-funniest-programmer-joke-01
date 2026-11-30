@@ -5,10 +5,5 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const JOKE =
   "I asked the AI to fix one bug. Now I have two bugs and a very confident explanation.";
 
-if (JOKE.length < 1 || JOKE.length > 140 || JOKE.trim().length === 0) {
-  throw new Error("entry must be 1-140 non-whitespace characters");
-}
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(outDir + "/entry.txt", JOKE, "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", JOKE + "\n", "utf8");
